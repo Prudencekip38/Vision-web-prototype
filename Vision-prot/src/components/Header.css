@@ -1,0 +1,236 @@
+:root {
+  --menu-bg: #022fb8;
+  --menu-accent: #fafafa;
+}
+
+/* ---------- Top bar over the video ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 3rem;
+  color: #fff;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---------- Full-screen overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--menu-bg);
+  color: #fff;
+  padding: 1.5rem 3rem 2rem;
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overlay__topRight {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.toplinks {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.toplinks a {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- Body: columns + image ---------- */
+.overlay__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 3rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
+
+.overlay__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 3rem;
+}
+
+.col__heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.col a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  color: var(--menu-accent);
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.col a svg {
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.col a:hover span {
+  text-decoration: underline;
+}
+
+/* "Other" links: white, smaller, no chevrons */
+.col--other {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+
+.col--other a {
+  justify-content: flex-start;
+  color: #fff;
+  font-size: 1.15rem;
+  text-transform: none;
+}
+
+/* Image on the right (put menu.jpg in /public) */
+.overlay__image {
+  height: 100%;
+  min-height: 420px;
+  background: #024482 url("/menu.jpg") center / cover no-repeat;
+}
+
+/* ---------- Footer ---------- */
+.overlay__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.overlay__footer p {
+  margin: 0;
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--menu-bg);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .header,
+  .overlay {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .toplinks {
+    display: none;
+  }
+
+  .overlay__body {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay__image {
+    display: none;
+  }
+
+  .col a {
+    font-size: 1.4rem;
+  }
+
+  .overlay__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
