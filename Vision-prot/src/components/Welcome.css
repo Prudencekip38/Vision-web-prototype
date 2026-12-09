@@ -16,12 +16,11 @@
 .features__inner {
   max-width: 1540px;
   margin: 0 auto;
-  padding: 0 3rem;
+  padding: 0 3rem 2.5rem;
   display: grid;
   grid-template-columns: 1fr 430px;
   gap: 3rem;
   align-items: start;
-  padding-bottom: 2.5rem;
 }
 
 .features__cards {
@@ -83,19 +82,6 @@
   line-height: 1.1;
 }
 
-/* White button that overlaps into the white section below */
-.btn--white {
-  position: absolute;
-  top: 215px;
-  left: 0;
-  width: 100%;
-  height: 108px;
-  background: var(--white);
-  color: var(--navy);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  z-index: 2;
-}
-
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
@@ -122,29 +108,101 @@
   margin-top: 2.5rem;
 }
 
-/* ---------- White "Welcome" area ---------- */
-.about {
-  max-width: 1540px;
-  margin: 0 auto;
-  padding: 7rem 3rem 5rem;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 4rem;
-  align-items: center;
+/* White button that overlaps into the white section below */
+.btn--white {
+  position: absolute;
+  top: 215px;
+  left: 0;
+  width: 100%;
+  height: 108px;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 2;
 }
 
-.about__text h2 {
-  margin: 0 0 1.5rem;
+/* ---------- Centered intro ---------- */
+.intro {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 7rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.intro__logo {
+  height: 100px;
+  width: auto;
+  margin-bottom: 2rem;
+}
+
+.intro p {
+  margin: 0;
   color: var(--navy);
-  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-size: 1.3rem;
+  line-height: 1.75;
+}
+
+.intro strong {
   font-weight: 800;
 }
 
-.about__text p {
+/* ---------- Photo / block / values row ---------- */
+.values-row {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 2rem 3rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1fr;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.values-row__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  background: #dfe6ef;
+}
+
+.values-row__block {
+  background: var(--blue);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.values-row__block img {
+  width: 85%;
+  height: 90%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.values-row__text {
+  align-self: center;
+}
+
+.values-row__text h3 {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Oswald", "Montserrat", sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.values-row__text h2 {
   margin: 0 0 2rem;
-  color: var(--text-muted);
-  font-size: 1.15rem;
-  line-height: 1.9;
+  color: var(--blue);
+  font-family: "Oswald", "Montserrat", sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .values {
@@ -172,13 +230,6 @@
 .dot--black { background: var(--navy); }
 .dot--sky { background: var(--blue-bright); }
 
-.about__img {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  background: #dfe6ef;
-}
-
 /* ---------- Mobile ---------- */
 @media (max-width: 1100px) {
   .features__inner {
@@ -201,8 +252,250 @@
     padding: 1.4rem;
   }
 
-  .about {
+  .intro {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .values-row {
     grid-template-columns: 1fr;
-    padding: 3rem 1.25rem;
+    padding: 1rem 1.25rem 3rem;
+  }
+}
+/* ===== Richer dark band ===== */
+.features {
+  background: radial-gradient(ellipse at 15% 0%, #14295c 0%, var(--navy) 62%);
+}
+
+.features__cards > .reveal,
+.features__cards .card {
+  height: 100%;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.card svg {
+  width: 84px;
+  height: 84px;
+  padding: 16px;
+  border-radius: 50%;
+  background: rgba(25, 78, 230, 0.18);
+  transition: transform 0.4s ease, background 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--blue-bright);
+  box-shadow: 0 18px 40px rgba(25, 78, 230, 0.28);
+}
+
+.card:hover svg {
+  transform: scale(1.1) rotate(-6deg);
+  background: rgba(25, 78, 230, 0.35);
+}
+
+/* ===== Welcome text + pill buttons ===== */
+.welcome-intro {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 3rem 3rem;
+}
+
+.eyebrow2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.eyebrow2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: var(--blue);
+}
+
+.welcome-intro p {
+  max-width: 980px;
+  margin: 0 0 1.2rem;
+  color: #2a3142;
+  font-size: 1.2rem;
+  line-height: 1.85;
+}
+
+.pillbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pillbtn {
+  padding: 1.2rem 2.2rem;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.pillbtn:hover {
+  background: #1240bd;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(25, 78, 230, 0.35);
+}
+
+/* ===== Circular badges ===== */
+.badges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 5rem;
+}
+
+.badge {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.badge > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.badge__ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+}
+
+.badge__ring--thin {
+  stroke: #9db4f5;
+  stroke-width: 1;
+}
+
+.badge__core {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 1;
+  transition: fill 0.3s ease;
+}
+
+.badge__text {
+  fill: var(--blue);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.badge__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.badge__center svg {
+  width: 46px;
+  height: 46px;
+}
+
+.badge:hover .badge__core {
+  fill: var(--blue);
+}
+
+.badge:hover .badge__center {
+  color: #fff;
+}
+
+/* Values row now sits inside animation wrappers */
+.values-row > .reveal {
+  height: 100%;
+}
+
+.values-row__block {
+  height: 100%;
+}
+
+@media (max-width: 1100px) {
+  .welcome-intro {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .badges {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .pillbtn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+/* ===== Dark welcome band (no cards) ===== */
+.features {
+  padding: 5.5rem 0;
+}
+
+.features__inner {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.features__intro {
+  position: static;
+  text-align: center;
+}
+
+.features__intro h2 {
+  margin: 1rem 0 1rem;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+}
+
+.features__tag {
+  margin: 0 auto 2.5rem;
+  max-width: 560px;
+  color: #b8c3d9;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.btn--white {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 1.3rem 3rem;
+}
+
+@media (max-width: 700px) {
+  .features {
+    padding: 3.5rem 0;
+  }
+
+  .features__inner {
+    padding: 0 1.25rem;
   }
 }

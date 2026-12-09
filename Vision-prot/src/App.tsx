@@ -1,24 +1,24 @@
-import Header from "./components/Header";
-import Video1 from "./components/Video1";
-import Welcome from "./components/Welcome";
-import Carousel from "./components/Carousel";
-
-const photos = [
-  "/photos/1.jpg",
-  "/photos/2.jpg",
-  "/photos/3.jpg",
-  "/photos/4.jpg",
-  "/photos/5.jpg",
-  "/photos/6.jpg",
-];
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./Pages/Home";
+import About from "./Pages/About";
+import Academics from "./Pages/Academics";
+import StudentLife from "./Pages/StudentLife";
+import Inquiry from "./Pages/Inquiry";
 
 export default function App() {
   return (
-    <>
-      <Header />
-      <Video1 title="Visioners School" videoSrc="/background.mp4" />
-      <Welcome />
-      <Carousel images={photos} />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/academics" element={<Academics />} />
+          <Route path="/student-life" element={<StudentLife />} />
+          <Route path="/inquiry" element={<Inquiry />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }

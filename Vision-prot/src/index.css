@@ -1,9 +1,25 @@
+:root {
+  --black: #0b0b0f;
+  --navy: #0b0b0f;          /* used by Welcome + Carousel */
+  --navy-line: #1d2230;
+  --blue: #194ee6;
+  --blue-bright: #4d7bff;   /* lighter tint of the blue, for text on black */
+  --white: #ffffff;
+  --text-muted: #5d6678;
+  --menu-bg: #0b0b0f;
+  --menu-accent: #4d7bff;
+  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: var(--font-body);
+  color: var(--black);
+  background: var(--white);
 }
 
 #root {
@@ -12,4 +28,7 @@ body {
 
 * {
   box-sizing: border-box;
+}
+body {
+  overflow-x: hidden;
 }

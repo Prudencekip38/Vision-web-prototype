@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { site } from "../siteConfig";
 import "./Header.css";
 
 interface NavItem {
   label: string;
-  href: string;
+  to: string;
 }
 
 interface Column {
@@ -13,64 +15,49 @@ interface Column {
 
 const columns: Column[] = [
   {
-    heading: "We Believe",
+    heading: "About",
     items: [
-      { label: "About Us", href: "#about" },
-      { label: "Admission", href: "#admission" },
-      { label: "Community", href: "#community" },
-      { label: "Support Us", href: "#support" },
+      { label: "The School", to: "/about" },
+      { label: "Our Values", to: "/about#values" },
+      { label: "Why Choose Us", to: "/about#why-us" },
     ],
   },
   {
-    heading: "Divisions",
+    heading: "Academics",
     items: [
-      { label: "Primary", href: "#primary" },
-      { label: "Lower", href: "#lower" },
-      { label: "Middle", href: "#middle" },
-      { label: "Upper", href: "#upper" },
+      { label: "Pre-Primary", to: "/academics#pre-primary" },
+      { label: "Lower Primary", to: "/academics#lower-primary" },
+      { label: "Upper Primary", to: "/academics#upper-primary" },
+      { label: "Junior High", to: "/academics#junior-high" },
     ],
   },
   {
-    heading: "Activities",
+    heading: "Connect",
     items: [
-      { label: "Athletics", href: "#athletics" },
-      { label: "Academics", href: "#academics" },
-      { label: "Arts", href: "#arts" },
+      { label: "Student Life", to: "/student-life" },
+      { label: "Inquiry", to: "/inquiry" },
     ],
   },
 ];
 
 const otherLinks: NavItem[] = [
-  { label: "Alumni", href: "#alumni" },
-  { label: "Calendar", href: "#calendar" },
-  { label: "Careers", href: "#careers" },
-  { label: "Latest News", href: "#news" },
-  { label: "Map and Directions", href: "#map" },
+  { label: "Home", to: "/" },
+  { label: "Admission FAQs", to: "/academics#faq" },
+  { label: "Contact", to: "/inquiry#contact" },
 ];
 
 const topLinks: NavItem[] = [
-  { label: "Inquire", href: "#inquire" },
-  { label: "Visit", href: "#visit" },
-  { label: "Summer", href: "#summer" },
-  { label: "Portal", href: "#portal" },
+  { label: "About", to: "/about" },
+  { label: "Student Life", to: "/student-life" },
+  { label: "Inquire", to: "/inquiry" },
 ];
 
 const socials = [
-  { label: "YouTube", short: "YT", href: "#" },
-  { label: "LinkedIn", short: "in", href: "#" },
-  { label: "Facebook", short: "f", href: "#" },
-  { label: "X", short: "X", href: "#" },
-  { label: "Instagram", short: "IG", href: "#" },
+  { label: "Facebook", short: "f" },
+  { label: "Instagram", short: "IG" },
+  { label: "YouTube", short: "YT" },
+  { label: "X", short: "X" },
 ];
-
-function SearchIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <circle cx="11" cy="11" r="7" />
-      <line x1="16.5" y1="16.5" x2="22" y2="22" />
-    </svg>
-  );
-}
 
 function ChevronIcon() {
   return (
@@ -91,8 +78,8 @@ function CloseIcon() {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Close on Escape key
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -101,49 +88,44 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const close = () => setOpen(false);
+
   return (
     <>
-      {/* Top bar over the video */}
-      <header className="header">
-        <a href="/" className="logo">
-          Logo
-        </a>
+                  <header className={`header ${scrolled ? "header--solid" : ""}`}>
+        <Link to="/" className="logo">
+          {site.name}
+        </Link>
         <div className="header__right">
-          <button className="icon-btn" aria-label="Search">
-            <SearchIcon />
-          </button>
-          <button
-            className="menu-btn"
-            onClick={() => setOpen(true)}
-            aria-expanded={open}
-          >
+          <button className="menu-btn" onClick={() => setOpen(true)} aria-expanded={open}>
             MENU
           </button>
         </div>
       </header>
 
-      {/* Full-screen menu */}
+      
+
       <div className={`overlay ${open ? "overlay--open" : ""}`} aria-hidden={!open}>
         <div className="overlay__top">
-          <a href="/" className="logo">
-            Your Logo
-          </a>
+          <Link to="/" className="logo" onClick={close}>
+            {site.name}
+          </Link>
           <div className="overlay__topRight">
             <nav className="toplinks">
               {topLinks.map((l) => (
-                <a key={l.label} href={l.href}>
+                <Link key={l.label} to={l.to} onClick={close}>
                   {l.label}
-                </a>
+                </Link>
               ))}
             </nav>
-            <button className="icon-btn" aria-label="Search">
-              <SearchIcon />
-            </button>
-            <button
-              className="icon-btn"
-              aria-label="Close menu"
-              onClick={() => setOpen(false)}
-            >
+            <button className="icon-btn" aria-label="Close menu" onClick={close}>
               <CloseIcon />
             </button>
           </div>
@@ -157,10 +139,10 @@ export default function Header() {
                 <ul>
                   {col.items.map((item) => (
                     <li key={item.label}>
-                      <a href={item.href} onClick={() => setOpen(false)}>
+                      <Link to={item.to} onClick={close}>
                         <span>{item.label}</span>
                         <ChevronIcon />
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -172,9 +154,9 @@ export default function Header() {
               <ul>
                 {otherLinks.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} onClick={() => setOpen(false)}>
+                    <Link to={item.to} onClick={close}>
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -186,11 +168,11 @@ export default function Header() {
 
         <footer className="overlay__footer">
           <p>
-            (000) 000-0000 | <strong>Main Campus</strong> - Your address here
+            {site.phone} | <strong>{site.name}</strong> - {site.address}
           </p>
           <div className="socials">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} aria-label={s.label}>
+              <a key={s.label} href="#" aria-label={s.label}>
                 {s.short}
               </a>
             ))}
